@@ -477,6 +477,7 @@
     try {
       const [config, categorias, capas] = await Promise.all([obtener("/config"), obtener("/categorias"), obtener("/capas")]);
       estado.config = config;
+      window.Institucional.aplicarIdentidad(config.identidad, true);
       estado.categorias = categorias;
       estado.capas = capas;
     } catch (err) {

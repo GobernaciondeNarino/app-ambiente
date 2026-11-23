@@ -13,6 +13,7 @@ require __DIR__ . '/lib/geodatos.php';
 require __DIR__ . '/lib/capas.php';
 require __DIR__ . '/lib/geolibre.php';
 require __DIR__ . '/lib/compartir.php';
+require __DIR__ . '/lib/identidad.php';
 require __DIR__ . '/lib/rutas_publicas.php';
 require __DIR__ . '/lib/rutas_admin.php';
 
@@ -78,6 +79,7 @@ try {
     if ($ruta === 'compartir' || str_starts_with($ruta, 'compartir/')) {
         rutas_compartir($metodo, ltrim(substr($ruta, strlen('compartir')), '/'));
     }
+    rutas_identidad($metodo, $ruta);
     rutas_publicas($metodo, $ruta);
     rutas_admin($metodo, $ruta);
     if (gp_ruta_conocida($ruta)) {

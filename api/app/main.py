@@ -14,7 +14,7 @@ from . import errores
 from .config import VERSION, get_settings, origin_of
 from .db import Base, get_engine, session_scope
 from .models import Category, User
-from .routers import admin, compartir, public
+from .routers import admin, compartir, identidad, public
 from .security import hash_password
 
 log = logging.getLogger("geoportal")
@@ -123,6 +123,7 @@ def create_app() -> FastAPI:
     app.include_router(admin.router)
     app.include_router(compartir.router)
     app.include_router(compartir.router_admin)
+    app.include_router(identidad.router)
 
     # Desarrollo sin nginx: GEOPORTAL_PORTAL_DIR=../portal sirve el sitio estático
     portal_dir = os.getenv("GEOPORTAL_PORTAL_DIR")

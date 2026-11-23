@@ -216,7 +216,33 @@ Los datos que un visitante añade en GeoLibre (*Añadir datos*) se quedan en su 
 llegan al servidor ni aparecen en el catálogo. Para publicar un geodato use **Cargar geodato** en
 el administrador.
 
-## 12. Modo oscuro
+## 12. Identidad del sitio (logotipo y pie institucional)
+
+En **Identidad del sitio** (solo administradores, en las dos ediciones) se decide:
+
+- **Logotipo institucional o propio.** Por defecto se usa el logotipo de la Gobernación de
+  Nariño. Con **Subir logotipo** se publica uno propio (PNG, JPEG o WebP de hasta 1 MB, entre 16 y
+  4000 px por lado; SVG no se admite). El sistema comprueba que el archivo sea de verdad una
+  imagen. Se muestra a 40 px de alto (hasta 220 px de ancho): súbalo con al menos 120 px de alto y
+  fondo transparente o claro. En modo oscuro va sobre una placa blanca, como el institucional.
+  **Volver al institucional** borra el logotipo propio del servidor.
+- **Mostrar u ocultar el logotipo** en el encabezado del geoportal y del administrador, en la
+  pantalla de ingreso y en el pie. Sin logotipo queda el nombre del geoportal y de la Secretaría.
+- **Texto alternativo del logotipo**, el que leen los lectores de pantalla.
+- **Mostrar u ocultar el pie institucional** de la portada (dirección, horario, correos, líneas,
+  redes y hora legal). Si se oculta, la barra GOV.CO deja de mostrar el enlace «Contacto».
+
+La barra GOV.CO siempre se muestra. El manual de identidad visual pide el logotipo y el pie
+institucionales, así que ocúltelos solo en casos justificados (por ejemplo, una versión del
+geoportal para una entidad aliada). Los cambios quedan en la bitácora y los visitantes los ven al
+recargar. El navegador recuerda la última identidad para que el logotipo institucional no aparezca
+un instante antes del propio.
+
+Dónde se guarda: edición PHP, opción `identidad` de la tabla `<prefijo>opciones` y el archivo en
+`<carpeta de datos>/identidad/`; edición Python, `<datos>/identidad.json` y `<datos>/identidad/`.
+Inclúyalo en los respaldos.
+
+## 13. Modo oscuro
 
 El botón de tema de la barra superior (geoportal, administrador y asistente de instalación)
 alterna entre **Automático** (sigue la preferencia del sistema), **Claro** y **Oscuro**. La

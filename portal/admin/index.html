@@ -38,7 +38,7 @@
     <!-- ============================ INGRESO ============================ -->
     <section class="ingreso" id="pantalla-ingreso" hidden>
       <form class="ingreso-tarjeta tarjeta" id="form-ingreso" novalidate>
-        <img src="../assets/img/logo-gobernacion-narino.png" alt="Gobernación de Nariño">
+        <img data-logo src="../assets/img/logo-gobernacion-narino.png" alt="Gobernación de Nariño">
         <h1>Administrador del Geoportal Ambiental</h1>
         <p>Secretaría de Ambiente y Desarrollo Sostenible</p>
         <div class="campo"><label for="usuario">Usuario</label><input id="usuario" name="username" type="text" autocomplete="username" required></div>
@@ -53,7 +53,7 @@
     <div class="app" id="app" hidden>
       <header class="encabezado">
         <a class="marca" href="#resumen">
-          <img src="../assets/img/logo-gobernacion-narino.png" alt="Gobernación de Nariño">
+          <img data-logo src="../assets/img/logo-gobernacion-narino.png" alt="Gobernación de Nariño">
           <span class="dependencia"><strong>Administrador del Geoportal</strong><span>Secretaría de Ambiente y Desarrollo Sostenible</span></span>
         </a>
         <div class="usuario-actual">
@@ -72,6 +72,7 @@
           <a href="#usuarios" data-vista="usuarios" data-icono="usuarios" data-solo-admin>Usuarios</a>
           <a href="#bitacora" data-vista="bitacora" data-icono="historial" data-solo-admin>Bitácora</a>
           <a href="#estudio" data-vista="estudio" data-icono="estudio" data-solo-admin>Mapa (GeoLibre)</a>
+          <a href="#identidad" data-vista="identidad" data-icono="imagen" data-solo-admin>Identidad del sitio</a>
           <a href="#configuracion" data-vista="configuracion" data-icono="tablero" data-solo-php hidden>Configuración</a>
           <a href="#cuenta" data-vista="cuenta" data-icono="usuario">Mi cuenta</a>
         </nav>
@@ -226,6 +227,34 @@
                 <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Objeto</th><th>Detalle</th></tr></thead>
                 <tbody></tbody>
               </table>
+            </div>
+          </section>
+
+          <!-- IDENTIDAD DEL SITIO (logotipo y pie institucional; ambas ediciones) -->
+          <section class="vista" id="vista-identidad" hidden>
+            <div class="titulo-vista"><h1>Identidad del sitio</h1></div>
+            <p class="introduccion">Decida qué logotipo lleva el encabezado del geoportal y del administrador, y si la portada muestra el pie institucional. La barra GOV.CO es obligatoria y siempre se muestra. Por el <a href="https://intranet.narino.gov.co/wp-content/uploads/2024/06/MIV_Gobernacionde_Narino_V.-1.0-Junio-2024-2.pdf" target="_blank" rel="noopener">manual de identidad visual</a>, lo recomendado es el logotipo institucional y el pie institucional visibles.</p>
+            <div class="dos-columnas">
+              <form class="tarjeta formulario" id="form-identidad" novalidate>
+                <h2>Logotipo</h2>
+                <div class="campo"><label class="check"><input type="checkbox" name="mostrar_logo"> Mostrar el logotipo en el encabezado</label><span class="ayuda">Si se oculta, el encabezado muestra solo el nombre del geoportal y de la Secretaría (y el pie, su texto sin logotipo).</span></div>
+                <div class="campo"><label for="id-alt">Texto alternativo del logotipo</label><input id="id-alt" name="logo_alt" type="text" maxlength="120" required><span class="ayuda">Lo leen los lectores de pantalla. Describa el logotipo (p. ej. «Gobernación de Nariño»).</span></div>
+                <h2>Pie institucional</h2>
+                <div class="campo"><label class="check"><input type="checkbox" name="mostrar_pie"> Mostrar el pie institucional en la portada</label><span class="ayuda">Dirección, horario, correos, líneas de atención, redes y hora legal. Si se oculta, también se quita el enlace «Contacto» de la barra GOV.CO.</span></div>
+                <div class="acciones-formulario"><button class="btn btn-primario" type="submit">Guardar</button></div>
+              </form>
+              <section class="tarjeta bloque" aria-labelledby="logo-titulo">
+                <h2 id="logo-titulo">Logotipo en uso</h2>
+                <div class="muestra-logo" id="muestra-logo"><img id="logo-actual" alt=""><span id="logo-sin" hidden>Logotipo oculto</span></div>
+                <p class="ayuda-pie" id="logo-origen"></p>
+                <form class="formulario formulario-logo" id="form-logo" novalidate>
+                  <div class="campo"><label for="logo-archivo">Logotipo propio</label><input id="logo-archivo" name="archivo" type="file" accept="image/png,image/jpeg,image/webp" required><span class="ayuda">PNG, JPEG o WebP de hasta 1 MB, con fondo transparente o claro. Se muestra a 40 px de alto: use al menos 120 px de alto para que se vea nítido. SVG no se admite.</span></div>
+                  <div class="acciones-formulario">
+                    <button class="btn btn-secundario" type="submit" data-icono="subir">Subir logotipo</button>
+                    <button class="btn btn-secundario" type="button" id="logo-institucional" data-icono="retirar" hidden>Volver al institucional</button>
+                  </div>
+                </form>
+              </section>
             </div>
           </section>
 
@@ -407,5 +436,6 @@
     <script src="../assets/js/institucional.js"></script>
     <script src="../assets/js/ingesta-navegador.js"></script>
     <script src="../assets/js/admin.js"></script>
+    <script src="../assets/js/admin-identidad.js"></script>
   </body>
 </html>

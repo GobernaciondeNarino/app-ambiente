@@ -27,6 +27,9 @@ body {
 .ingreso-tarjeta img {
   height: 54px;
   width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
   align-self: flex-start;
 }
 
@@ -997,4 +1000,34 @@ pre.codigo {
   .token-nuevo .url-servicio .btn {
     min-height: 40px;
   }
+}
+
+/* Identidad del sitio: muestra del logotipo en uso, sobre la superficie del tema (claro u oscuro) */
+.muestra-logo {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px 16px;
+  margin: 4px 0 8px;
+  border: 1px dashed var(--borde-control);
+  border-radius: 8px;
+  background: var(--superficie-2, var(--superficie));
+}
+
+.muestra-logo img {
+  height: 48px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.muestra-logo span {
+  color: var(--gris-texto);
+  font-style: italic;
+}
+
+
+/* El formulario del logotipo va dentro de una tarjeta que ya tiene su margen */
+.formulario-logo {
+  padding: 8px 0 0;
 }

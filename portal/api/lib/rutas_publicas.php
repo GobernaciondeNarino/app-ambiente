@@ -49,6 +49,7 @@ function rutas_publicas(string $metodo, string $ruta): void
             'edicion' => 'php',
             'ingesta' => 'navegador',
             'max_carga_mb' => (int) floor(limite_carga_bytes() / 1048576),
+            'identidad' => id_publica(),
         ]);
     }
     if ($ruta === 'geolibre/deployment.json') {

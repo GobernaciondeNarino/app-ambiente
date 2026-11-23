@@ -54,6 +54,8 @@
     geolibre_configuracion: "Configuración del mapa (GeoLibre)",
     geolibre_instalacion: "Instalación de GeoLibre",
     configuracion: "Configuración del sitio",
+    identidad: "Identidad del sitio (logotipo y pie)",
+    identidad_logo: "Logotipo del sitio",
     instalacion: "Instalación",
   };
 
@@ -300,6 +302,8 @@
     configuracion: verConfiguracion,
     estudio: verEstudio,
   };
+  // Vistas en módulos aparte (admin-identidad.js) se registran aquí antes del primer enrutado
+  window.AdminGeoportal = { api, vistas: VISTAS, validar, errorEnCampo, errorDelServidor, limpiarErrores };
 
   function enrutar() {
     if (!estado.token) return;
@@ -1805,6 +1809,7 @@
       estado.ingesta = d.ingesta || "servidor";
       estado.edicion = d.edicion || "";
       estado.maxCargaMb = d.max_carga_mb || 0;
+      window.Institucional.aplicarIdentidad(d.identidad, true);
     } catch (_) {
       /* la API responderá el error en el ingreso */
     }

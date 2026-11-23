@@ -52,6 +52,12 @@ web. Para máxima nitidez, reemplácelo por el archivo vectorial oficial (SVG o 
 de alta resolución) entregado por la Oficina de Comunicaciones, manteniendo el
 mismo nombre de archivo. Respete el espacio libre y el tamaño mínimo del MIV.
 
+Desde el administrador (**Identidad del sitio**) se puede usar un logotipo propio sin tocar
+archivos, ocultar el logotipo u ocultar el pie institucional (ver el manual del administrador,
+§12). El encabezado limita un logotipo propio a 40 px de alto y 220 px de ancho (130 px en el
+teléfono) y, sin logotipo, quita la línea divisoria antes del nombre de la dependencia. La
+barra GOV.CO no se puede ocultar.
+
 El símbolo de la barra GOV.CO es un marcador genérico: sustitúyalo por el
 logotipo oficial del kit GOV.CO de MinTIC.
 

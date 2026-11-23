@@ -95,7 +95,7 @@
       '<div class="govco-derecha">' +
       '<nav class="govco-enlaces" aria-label="Enlaces de la entidad">' +
       '<a href="' + escapar(I.sitioWeb || "https://narino.gov.co") + '" target="_blank" rel="noopener">narino.gov.co</a>' +
-      (hayPie ? '<a href="#contacto">Contacto</a>' : "") +
+      (hayPie ? '<a href="#contacto" data-enlace-contacto>Contacto</a>' : "") +
       "</nav>" +
       // Sin aria-live: el cambio de tema ya se anuncia con notificar(); el estado va en aria-label
       '<button type="button" class="boton-tema" data-boton-tema></button>' +
@@ -103,6 +103,7 @@
     );
   }
 
+  const LOGO_INSTITUCIONAL = "assets/img/logo-gobernacion-narino.png";
   const NOMBRES_REDES = { facebook: "Facebook", x: "X", youtube: "YouTube", instagram: "Instagram" };
 
   function pie(base) {
@@ -117,7 +118,7 @@
       '<footer class="pie" id="contacto">' +
       '<div class="pie-rejilla">' +
       "<div>" +
-      '<img class="logo-pie" src="' + base + 'assets/img/logo-gobernacion-narino.png" alt="Gobernación de Nariño">' +
+      '<img class="logo-pie" data-logo src="' + base + LOGO_INSTITUCIONAL + '" alt="Gobernación de Nariño">' +
       "<h2>" + escapar(I.entidad) + "</h2>" +
       "<p><strong>" + escapar(I.direccion) + "</strong><br>" +
       "<strong>Horario de atención:</strong> " + escapar(I.horario) + "</p>" +
@@ -280,11 +281,56 @@
     consultaOscuro.addEventListener("change", () => preferenciaTema() === "auto" && aplicarTema("auto"));
   }
 
+  // ------------------------------------------------------------ Identidad del sitio
+  // El administrador decide (Administrador → Identidad del sitio) si se muestra el logotipo, si es el
+  // institucional o uno propio, y si se muestra el pie institucional. Llega en /api/config → «identidad».
+  // Se recuerda en el navegador para aplicarla al montar la página, sin mostrar antes lo que no va.
+  const CLAVE_IDENTIDAD = "geoportal.identidad";
+  let baseSitio = "";
+
+  function identidadGuardada() {
+    try {
+      const v = JSON.parse(localStorage.getItem(CLAVE_IDENTIDAD) || "null");
+      return v && typeof v === "object" ? v : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Aplica {mostrar_logo, mostrar_pie, logo_url, logo_alt}; con «recordar», la guarda para la próxima visita. */
+  function aplicarIdentidad(id, recordar) {
+    if (!id || typeof id !== "object") return;
+    const conLogo = id.mostrar_logo !== false;
+    const conPie = id.mostrar_pie !== false;
+    const src = typeof id.logo_url === "string" && id.logo_url ? id.logo_url : baseSitio + LOGO_INSTITUCIONAL;
+    const alt = typeof id.logo_alt === "string" && id.logo_alt.trim() ? id.logo_alt : "Gobernación de Nariño";
+    document.querySelectorAll("img[data-logo]").forEach((img) => {
+      img.hidden = !conLogo;
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+      img.alt = alt;
+    });
+    document.documentElement.classList.toggle("sin-logo", !conLogo);
+    document.documentElement.classList.toggle("sin-pie", !conPie);
+    document.querySelectorAll("footer.pie").forEach((p) => (p.hidden = !conPie));
+    document.querySelectorAll("[data-enlace-contacto]").forEach((a) => (a.hidden = !conPie));
+    if (recordar) {
+      try {
+        localStorage.setItem(CLAVE_IDENTIDAD, JSON.stringify({
+          mostrar_logo: conLogo, mostrar_pie: conPie, logo_url: id.logo_url || null, logo_alt: alt,
+        }));
+      } catch {
+        /* sin almacenamiento: se aplica igual en esta visita */
+      }
+    }
+  }
+
   let eventosMontados = false; // montar() puede llamarse más de una vez: los oyentes, una sola
 
   function montar(base) {
+    baseSitio = base || "";
     document.querySelectorAll("[data-govco]").forEach((el) => (el.outerHTML = barraGovco()));
     document.querySelectorAll("[data-pie]").forEach((el) => (el.outerHTML = pie(base || "")));
+    aplicarIdentidad(identidadGuardada(), false);
     document.querySelectorAll("[data-icono]").forEach((el) => {
       el.insertAdjacentHTML("afterbegin", icono(el.dataset.icono));
     });
@@ -343,7 +389,7 @@
   }
 
   window.Institucional = {
-    icono, escapar, montar, notificar, formatoBytes, formatoNumero, formatoFecha, datos: I,
+    icono, escapar, montar, aplicarIdentidad, notificar, formatoBytes, formatoNumero, formatoFecha, datos: I,
     tema: { actual: () => temaEfectivo(), preferencia: preferenciaTema, aplicar: aplicarTema, alternar: alternarTema },
   };
 })();

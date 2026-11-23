@@ -69,6 +69,8 @@ flowchart TB
 ```
 /datos/
 ├── geoportal.db          # SQLite: capas, categorías, usuarios, bitácora
+├── identidad.json        # logotipo y pie institucional (Administrador → Identidad del sitio)
+├── identidad/            # logotipo propio (logo.png | logo.jpg | logo.webp)
 ├── originales/<id>/      # archivo tal como se cargó (descarga «original»)
 ├── procesados/<id>/      # datos.geojson | datos.tif + vista_previa.png
 └── tmp/                  # área de trabajo de la ingesta
@@ -103,7 +105,8 @@ PHP).
 
 | Método y ruta | Descripción |
 | --- | --- |
-| `GET /api/config` | Nombre, vista inicial, URL de GeoLibre y estado de GeoLibre integrado (`estudio`) |
+| `GET /api/config` | Nombre, vista inicial, URL de GeoLibre, estado de GeoLibre integrado (`estudio`) e identidad del sitio (`identidad`: `mostrar_logo`, `mostrar_pie`, `logo_alt`, `logo_propio`, `logo_url`; `logo_url` nulo = logotipo institucional) |
+| `GET /api/identidad/logo?v=` | Logotipo propio (404 si se usa el institucional); la versión cambia con cada logotipo |
 | `GET /api/geolibre/deployment.json` · `ajustes.json` | Política de despliegue y archivo de interfaz de GeoLibre |
 | `GET /api/categorias` | Categorías con capas publicadas |
 | `GET /api/capas?q=&categoria=&tipo=` | Catálogo con búsqueda |
@@ -120,7 +123,9 @@ PHP).
 administradores), `geolibre/instalar` (POST), `resumen`, `capas` (CRUD,
 `POST capas` multipart con `archivo` + `metadatos` JSON, `POST capas/{id}/archivo`,
 `POST capas/{id}/publicacion?publicar=`, `GET capas/{id}/muestra`),
-`categorias`, `usuarios`, `bitacora`.
+`categorias`, `usuarios`, `bitacora`, e `identidad` (GET y PUT `{mostrar_logo, mostrar_pie,
+logo_alt}`, solo administradores) con `identidad/logo` (POST multipart `archivo`: PNG, JPEG o WebP
+de hasta 1 MB validado por su contenido; DELETE vuelve al institucional).
 
 ### Proyectos GeoLibre generados
 

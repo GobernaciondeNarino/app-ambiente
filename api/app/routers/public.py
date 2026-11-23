@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session, selectinload
 from ..config import VERSION, Settings, request_settings
 from ..db import get_session
 from ..models import Category, Layer
-from ..services import estudio
+from ..services import estudio, identidad
 from ..services.geolibre import build_project
 from ..services.layers import category_out, public_layer_dict
 
@@ -85,6 +85,7 @@ def portal_config(settings: Settings = Depends(_settings)) -> dict:
         "edicion": "docker",
         "ingesta": "servidor",
         "max_carga_mb": settings.max_upload_mb,
+        "identidad": identidad.publica(settings),
     }
 
 

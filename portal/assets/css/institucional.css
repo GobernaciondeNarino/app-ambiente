@@ -218,8 +218,17 @@ main[tabindex="-1"]:focus,
 .marca img {
   height: 40px;
   width: auto;
+  max-width: 220px; /* un logotipo propio muy ancho no empuja la navegación */
+  object-fit: contain;
+  object-position: left center;
   display: block;
   flex: none;
+}
+
+/* Sin logotipo (Administrador → Identidad del sitio): el nombre queda sin la línea divisoria */
+.sin-logo .marca .dependencia {
+  border-left: 0;
+  padding-left: 0;
 }
 
 .marca .dependencia {
@@ -667,6 +676,10 @@ dialog.dialogo::backdrop {
 
 .pie img.logo-pie {
   height: 40px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .redes {
@@ -804,6 +817,7 @@ dialog.dialogo::backdrop {
 
   .marca img {
     height: 36px;
+    max-width: 130px;
   }
 
   .marca .dependencia {
@@ -937,6 +951,7 @@ dialog.dialogo::backdrop {
   :root[data-tema="oscuro"] .marca img,
   :root[data-tema="oscuro"] .logo-pie,
   :root[data-tema="oscuro"] .ingreso-tarjeta img,
+  :root[data-tema="oscuro"] .muestra-logo img,
   :root[data-tema="oscuro"] .instalador .logo {
     background: var(--placa-logo);
     border-radius: 8px;
